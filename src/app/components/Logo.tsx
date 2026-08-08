@@ -8,7 +8,7 @@ export default function Logo({ dark = false }: LogoProps) {
   return (
     <img
       src={logoImg}
-      alt="Flexify Software"
+      alt="FlexifySoftware"
       style={{
         height: "48px",
         width: "auto",
