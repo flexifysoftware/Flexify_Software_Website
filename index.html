@@ -1,22 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Flexify Software — AI-Native Software. Built to Scale.</title>
+    <meta
+      name="description"
+      content="Flexify Software builds scalable software, intelligent AI solutions, and modern digital products that help businesses move forward."
+    />
+    <meta name="theme-color" content="#07111F" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
 
-  <!DOCTYPE html>
-  <html lang="en">
-    <head>
-      <meta charset="UTF-8" />
-      <link rel="icon" type="image/png" href="/src/public/FlexifySoftwareLogo.png" />
-      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-      <title>FlexifySoftware - Engineering Software That Scales With You</title>
-      <meta name="description" content="FlexifySoftware builds modern web applications, mobile platforms, and AI-powered solutions. From MVPs to enterprise platforms — we engineer what matters." />
-      <meta name="robots" content="noindex, nofollow" />
-      <style>
-        html, body { height: 100%; margin: 0; } 
-        #root { height: 100%; }
-      </style>
-    </head>
+    <!-- Fonts: Space Grotesk (headings), Geist (body), Geist Mono (labels) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Icons: Google Material Symbols (used by src/components/ui/Icon.jsx) -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block"
+      rel="stylesheet"
+    />
 
-    <body>
-      <div id="root"></div>
-      <script type="module" src="/src/main.tsx"></script>
-    </body>
-  </html>
-  
+    <!-- Apply the saved Day/Night theme before the page paints (avoids a flash). -->
+    <script>
+      try {
+        if (localStorage.getItem('flexify-theme') === 'day') {
+          document.documentElement.classList.add('day-mode')
+        }
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

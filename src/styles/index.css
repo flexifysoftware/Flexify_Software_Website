@@ -1,3 +1,272 @@
-@import './fonts.css';
-@import './tailwind.css';
-@import './theme.css';
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ==========================================================================
+   1. THEME COLORS
+   Each value is "R G B" (no commas) so Tailwind can add opacity (bg-primary/50).
+   Night mode is the default. Day mode is turned on by adding the
+   `day-mode` class to <html> (see src/context/ThemeContext.jsx).
+   ========================================================================== */
+@layer base {
+  :root {
+    color-scheme: dark;
+
+    --color-primary: 22 139 255; /* #168BFF */
+    --color-on-primary: 4 19 43; /* #04132B */
+    --color-primary-container: 20 91 219; /* #145BDB */
+    --color-on-primary-container: 245 248 255; /* #F5F8FF */
+    --color-secondary: 143 168 255; /* #8FA8FF */
+    --color-on-secondary: 8 20 46; /* #08142E */
+    --color-secondary-container: 36 59 115; /* #243B73 */
+    --color-on-secondary-container: 226 234 255; /* #E2EAFF */
+    --color-tertiary: 25 198 232; /* #19C6E8 */
+    --color-on-tertiary: 4 26 36; /* #041A24 */
+    --color-tertiary-container: 11 74 98; /* #0B4A62 */
+    --color-on-tertiary-container: 216 247 255; /* #D8F7FF */
+    --color-error: 255 180 171; /* #FFB4AB */
+    --color-on-error: 105 0 5; /* #690005 */
+    --color-error-container: 147 0 10; /* #93000A */
+    --color-on-error-container: 255 218 214; /* #FFDAD6 */
+    --color-background: 7 17 31; /* #07111F */
+    --color-on-background: 245 248 255; /* #F5F8FF */
+    --color-surface: 7 17 31; /* #07111F */
+    --color-surface-dim: 7 17 31; /* #07111F */
+    --color-surface-bright: 26 54 93; /* #1A365D */
+    --color-surface-container-lowest: 5 13 24; /* #050D18 */
+    --color-surface-container-low: 11 23 40; /* #0B1728 */
+    --color-surface-container: 16 36 67; /* #102443 */
+    --color-surface-container-high: 20 44 76; /* #142C4C */
+    --color-surface-container-highest: 26 54 93; /* #1A365D */
+    --color-on-surface: 245 248 255; /* #F5F8FF */
+    --color-surface-variant: 34 59 92; /* #223B5C */
+    --color-on-surface-variant: 169 184 204; /* #A9B8CC */
+    --color-outline: 110 132 163; /* #6E84A3 */
+    --color-outline-variant: 34 59 92; /* #223B5C */
+    --color-inverse-surface: 245 248 255; /* #F5F8FF */
+    --color-inverse-on-surface: 11 23 40; /* #0B1728 */
+    --color-inverse-primary: 20 91 219; /* #145BDB */
+  }
+
+  html.day-mode {
+    color-scheme: light;
+
+    --color-primary: 15 79 196; /* #0F4FC4 */
+    --color-on-primary: 255 255 255;
+    --color-on-primary-container: 255 255 255;
+    --color-secondary: 68 88 201; /* #4458C9 */
+    --color-on-secondary: 255 255 255;
+    --color-secondary-container: 220 228 255; /* #DCE4FF */
+    --color-on-secondary-container: 26 43 94; /* #1A2B5E */
+    --color-tertiary: 14 116 144; /* #0E7490 */
+    --color-on-tertiary: 255 255 255;
+    --color-tertiary-container: 207 244 252; /* #CFF4FC */
+    --color-on-tertiary-container: 11 59 76; /* #0B3B4C */
+    --color-error: 186 26 26; /* #BA1A1A */
+    --color-on-error: 255 255 255;
+    --color-error-container: 255 218 214; /* #FFDAD6 */
+    --color-on-error-container: 65 0 2; /* #410002 */
+    --color-background: 244 247 252; /* #F4F7FC */
+    --color-on-background: 10 22 40; /* #0A1628 */
+    --color-surface: 244 247 252; /* #F4F7FC */
+    --color-surface-dim: 244 247 252;
+    --color-surface-bright: 255 255 255;
+    --color-surface-container-lowest: 230 237 248; /* #E6EDF8 */
+    --color-surface-container-low: 237 242 250; /* #EDF2FA */
+    --color-surface-container: 255 255 255; /* #FFFFFF */
+    --color-surface-container-high: 232 240 252; /* #E8F0FC */
+    --color-surface-container-highest: 220 230 245; /* #DCE6F5 */
+    --color-on-surface: 10 22 40; /* #0A1628 */
+    --color-surface-variant: 213 222 235; /* #D5DEEB */
+    --color-on-surface-variant: 62 82 112; /* #3E5270 */
+    --color-outline: 84 104 133; /* #546885 */
+    --color-outline-variant: 211 220 232; /* #D3DCE8 */
+  }
+
+  body {
+    @apply bg-surface text-on-surface font-body antialiased overflow-x-hidden;
+  }
+
+  ::selection {
+    @apply bg-primary-container text-on-primary-container;
+  }
+}
+
+/* ==========================================================================
+   2. REUSABLE EFFECTS (from the Stitch design)
+   ========================================================================== */
+@layer components {
+  /* Material Symbols icon box (stops layout jumps while the icon font loads) */
+  .material-symbols-outlined {
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    line-height: 1 !important;
+    box-sizing: content-box;
+    overflow: hidden;
+    white-space: nowrap;
+    direction: ltr;
+    vertical-align: middle;
+  }
+
+  /* Soft blue/cyan glow behind the home hero */
+  .hero-ambient {
+    background:
+      radial-gradient(60% 55% at 78% 42%, rgba(25, 198, 232, 0.14) 0%, rgba(22, 139, 255, 0.08) 42%, transparent 72%),
+      radial-gradient(45% 45% at 15% 20%, rgba(20, 91, 219, 0.14) 0%, transparent 70%);
+  }
+  html.day-mode .hero-ambient {
+    background:
+      radial-gradient(60% 55% at 78% 42%, rgba(25, 198, 232, 0.16) 0%, rgba(22, 139, 255, 0.08) 42%, transparent 72%),
+      radial-gradient(45% 45% at 15% 20%, rgba(20, 91, 219, 0.08) 0%, transparent 70%);
+  }
+
+  /* 3D tilt cards (movement is added by the useTilt hook) */
+  .service-tilt {
+    transform-style: preserve-3d;
+    transition:
+      transform 250ms cubic-bezier(0.2, 0, 0, 1),
+      border-color 200ms ease,
+      box-shadow 250ms ease;
+  }
+  .service-tilt:hover {
+    box-shadow: 0 18px 40px -16px rgba(22, 139, 255, 0.25);
+  }
+  html.day-mode .service-tilt:hover {
+    box-shadow: 0 18px 36px -14px rgba(20, 91, 219, 0.16);
+  }
+
+  /* Floating AI / Support buttons (bottom-right) */
+  .fab-float {
+    animation: fabFloat 3.4s ease-in-out infinite;
+  }
+  .fab-float-delay {
+    animation: fabFloat 3.4s ease-in-out 0.9s infinite;
+  }
+  .fab-pulse {
+    position: relative;
+  }
+  .fab-pulse::before {
+    content: '';
+    position: absolute;
+    inset: -3px;
+    border-radius: 9999px;
+    border: 2px solid rgba(25, 198, 232, 0.55);
+    animation: pulseRing 2.6s cubic-bezier(0.2, 0.6, 0.3, 1) infinite;
+    pointer-events: none;
+  }
+  html.day-mode .assistant-panel {
+    box-shadow: 0 20px 50px -12px rgba(15, 23, 42, 0.2);
+  }
+
+  /* Fade + slide used by modals and pop-up panels */
+  .animate-surface-enter {
+    animation: surfaceEnter 400ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}
+
+@keyframes fabFloat {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes pulseRing {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.7;
+  }
+  70% {
+    transform: scale(1.28);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.28);
+    opacity: 0;
+  }
+}
+
+@keyframes surfaceEnter {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Respect users who prefer less motion */
+@media (prefers-reduced-motion: reduce) {
+  .service-tilt {
+    transition: none;
+    transform: none !important;
+  }
+  .fab-float,
+  .fab-float-delay,
+  .fab-pulse::before,
+  .animate-surface-enter {
+    animation: none !important;
+  }
+}
+
+/* ==========================================================================
+   3. SCROLL REVEAL ANIMATIONS (used by src/components/ui/Reveal.jsx)
+   Each animation only says where an element starts; it then glides to its
+   normal place. They move with `translate` / `scale` instead of `transform`,
+   so they never clash with the tilt and hover effects cards already have.
+   Being in @layer utilities lets us write `motion-safe:animate-reveal-up` or
+   `lg:animate-reveal-left`, like any Tailwind class.
+   ========================================================================== */
+@layer utilities {
+  .animate-reveal-up {
+    animation: revealUp 700ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  }
+  .animate-reveal-left {
+    animation: revealLeft 700ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  }
+  .animate-reveal-right {
+    animation: revealRight 700ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  }
+  .animate-reveal-zoom {
+    animation: revealZoom 700ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  }
+  .animate-reveal-fade {
+    animation: revealFade 900ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  }
+}
+
+@keyframes revealUp {
+  from {
+    opacity: 0;
+    translate: 0 2rem;
+  }
+}
+@keyframes revealLeft {
+  from {
+    opacity: 0;
+    translate: -2.5rem 0;
+  }
+}
+@keyframes revealRight {
+  from {
+    opacity: 0;
+    translate: 2.5rem 0;
+  }
+}
+@keyframes revealZoom {
+  from {
+    opacity: 0;
+    scale: 0.95;
+  }
+}
+@keyframes revealFade {
+  from {
+    opacity: 0;
+  }
+}

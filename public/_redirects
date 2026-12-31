@@ -1,0 +1,2 @@
+# Netlify: send every address to index.html so React Router can show the right page.
+/*    /index.html   200

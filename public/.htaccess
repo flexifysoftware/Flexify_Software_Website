@@ -1,0 +1,10 @@
+# Apache / cPanel hosting: send every address to index.html so React Router
+# can show the right page (e.g. visiting /about directly).
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+  RewriteRule ^index\.html$ - [L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule . /index.html [L]
+</IfModule>
